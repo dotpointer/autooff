@@ -33,7 +33,13 @@ grep_process;
 GREP="dpkg";
 grep_process;
 
+GREP="e2fsck";
+grep_process;
+
 GREP="fdisk";
+grep_process;
+
+GREP="fsck";
 grep_process;
 
 GREP="gparted";
