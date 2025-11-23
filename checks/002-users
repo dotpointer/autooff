@@ -1,7 +1,21 @@
 #!/bin/bash
 
-USERS=$(users);
-if [[ ! -z "$USERS" ]]; then
-  echo $USERS | tr '\n' ' ' | xargs;
+USERS=$(users|tr ' ' '\n'); # split to lines
+RUL=""; # real users list
+
+# walk users
+while IFS= read -r line; do
+  line=$(echo $line|xargs); # trim
+  # users to ignore
+  if [[ "$line" == "lightdm" ]]; then
+    continue;
+  fi
+  RUL="$RUL $line";
+done <<< "$USERS"
+
+# if real users list not empty
+if [[ $RUL != "" ]]; then
+  RUL=$(echo $RUL|xargs) # trim
+  echo $RUL;
   exit 1;
 fi
