@@ -7,6 +7,4 @@ if [[ $? -eq 0 ]]; then
     echo $SMB | tr '\n' ' ' | xargs;
     exit 1;
   fi
-else
-  exit 0;
 fi
